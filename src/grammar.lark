@@ -1,0 +1,28 @@
+start: statement*
+
+?statement: constant_decl
+
+constant_decl: "let" NAME "=" value ";"
+
+?value: number | string | array | operation | function_call
+
+operation: "^" "{" "+" NAME number "}"
+function_call: "sort" "(" value ")" | "min" "(" value ")"
+number: HEX_NUMBER | DEC_NUMBER
+HEX_NUMBER: /0[xX][0-9a-fA-F]+/
+DEC_NUMBER: /[0-9]+/
+
+string: "q(" STRING_CONTENT ")"
+STRING_CONTENT: /[^)]+/
+
+array: "[" [value (";" value)*] "]"
+
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+
+COMMENT: /NB\..*/
+MULTILINE_COMMENT: /\|#(?s:.*?)#\|/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
+%ignore MULTILINE_COMMENT

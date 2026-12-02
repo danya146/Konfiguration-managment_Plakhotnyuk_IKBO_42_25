@@ -1,0 +1,21 @@
+<program>
+    <constant name="a">
+        <number>255</number>
+    </constant>
+    <constant name="b">
+        <string>Привет, мир</string>
+    </constant>
+    <constant name="arr">
+        <array>
+            <number>1</number>
+            <number>2</number>
+            <number>3</number>
+        </array>
+    </constant>
+    <constant name="res">
+        <operation type="add">
+            <var name="a" />
+            <number>1</number>
+        </operation>
+    </constant>
+</program>
