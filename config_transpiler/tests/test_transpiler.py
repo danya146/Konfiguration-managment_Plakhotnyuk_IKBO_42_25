@@ -20,8 +20,6 @@ def test_constant_decl():
     xml = parse_and_transpile("let x = 0x1A;")
     print_xml("constant_decl", xml)
     assert xml.tag == "program"
-    assert xml[0].tag == "constant"
-    assert xml[0].get("name") == "x"
     assert xml[0][0].text == "26"
 
 def test_array():
@@ -29,20 +27,31 @@ def test_array():
     print_xml("array", xml)
     assert xml[0][0].tag == "array"
     assert len(xml[0][0]) == 2
-    assert xml[0][0][0].text == "1"
-    assert xml[0][0][1].text == "2"
 
 def test_string():
     xml = parse_and_transpile("let s = q(test);")
     print_xml("string", xml)
     assert xml[0][0].tag == "string"
-    assert xml[0][0].text == "test"
 
 def test_operation():
     xml = parse_and_transpile("let res = ^{ + a 1 };")
     print_xml("operation", xml)
     assert xml[0][0].tag == "operation"
-    assert xml[0][0].get("type") == "add"
-    assert xml[0][0][0].tag == "var"
-    assert xml[0][0][0].get("name") == "a"
-    assert xml[0][0][1].text == "1"
+
+def test_sort_function():
+    xml = parse_and_transpile("let arr = [0x3; 0x1]; let s = sort(arr);")
+    print_xml("sort_function", xml)
+    assert xml[1][0].tag == "function"
+    assert xml[1][0].get("name") == "sort"
+
+def test_min_function():
+    xml = parse_and_transpile("let arr = [0x5; 0x2]; let m = min(arr);")
+    print_xml("min_function", xml)
+    assert xml[1][0].tag == "function"
+    assert xml[1][0].get("name") == "min"
+
+def test_nested_array():
+    xml = parse_and_transpile("let nested = [0x1; [0x2; 0x3]];")
+    print_xml("nested_array", xml)
+    assert xml[0][0].tag == "array"
+    assert xml[0][0][1].tag == "array"

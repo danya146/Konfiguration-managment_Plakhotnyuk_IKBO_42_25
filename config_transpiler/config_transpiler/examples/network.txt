@@ -1,0 +1,4 @@
+NB. Настройки сети
+let ip = q(192.168.1.1);
+let ports = [0x50; 0x1BB];
+let sorted_ports = sort(ports);

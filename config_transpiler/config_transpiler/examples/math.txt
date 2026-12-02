@@ -1,0 +1,3 @@
+NB. Вложенные структуры
+let matrix = [0x1; [0x2; 0x3]; 0x4];
+let min_val = min(matrix);

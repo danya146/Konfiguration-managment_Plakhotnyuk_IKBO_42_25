@@ -7,7 +7,8 @@ constant_decl: "let" NAME "=" value ";"
 ?value: number | string | array | operation | function_call
 
 operation: "^" "{" "+" NAME number "}"
-function_call: "sort" "(" value ")" | "min" "(" value ")"
+function_call: FUNC_NAME "(" (value | NAME) ")"
+FUNC_NAME: "sort" | "min"
 number: HEX_NUMBER | DEC_NUMBER
 HEX_NUMBER: /0[xX][0-9a-fA-F]+/
 DEC_NUMBER: /[0-9]+/

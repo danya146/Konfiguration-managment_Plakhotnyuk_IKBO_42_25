@@ -1,0 +1,6 @@
+NB. Настройки игры
+let player = q(Hero);
+let health = 0x64;
+let scores = [0x5; 0x1; 0x3];
+let best_score = min(scores);
+let boosted_health = ^{ + health 1};
