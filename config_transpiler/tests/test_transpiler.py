@@ -1,7 +1,9 @@
 import pytest
 from lark import Lark
 from src.main import Transpiler
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as etree
+
+ARRAY_SIZE = 2
 
 with open("src/grammar.lark", "r", encoding="utf-8") as f:
     parser = Lark(f.read(), parser="earley")
@@ -11,9 +13,9 @@ def parse_and_transpile(code):
     return Transpiler().transform(tree)
 
 def print_xml(name, xml):
-    ET.indent(xml, space="    ")
+    etree.indent(xml, space="    ")
     print(f"\n--- Результат теста {name} ---")
-    print(ET.tostring(xml, encoding="unicode"))
+    print(etree.tostring(xml, encoding="unicode"))
     print("-" * 30)
 
 def test_constant_decl():
@@ -26,7 +28,7 @@ def test_array():
     xml = parse_and_transpile("let arr = [0x1; 0x2];")
     print_xml("array", xml)
     assert xml[0][0].tag == "array"
-    assert len(xml[0][0]) == 2
+    assert len(xml[0][0]) == ARRAY_SIZE
 
 def test_string():
     xml = parse_and_transpile("let s = q(test);")
